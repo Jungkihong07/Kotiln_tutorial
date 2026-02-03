@@ -25,7 +25,8 @@
 - 모든 생성자 파라미터는 `val` 또는 `var`로 명시되어야 함.
 - `abstract`, `open`, `sealed`, `inner` 클래스일 수도 있음.
 
-## 4. 샘플 코드
+## 4. 샘플 코드 
+[data class 코드 - dto 예시](../src/main/kotlin/com/example/demo/Message.kt)
 ```kotlin
 // Kotlin: 단 한 줄로 끝남
 data class User(val name: String, val age: Int)
