@@ -34,6 +34,7 @@ class MessageController(private val service: MessageService) {
     @PostMapping
     fun post(@RequestBody message: Message) : ResponseEntity<Message>{
         val savedMessage = service.save(message)
+        /* created를 사용하여 201 응답 코드를 만들어내고, 생성된 자원의 컨텍스트 경로를 나타내는 위치를 헤더로 설정함.*/
         return ResponseEntity.created(URI("/message/${savedMessage.id}")).body(savedMessage)
     }
 }
