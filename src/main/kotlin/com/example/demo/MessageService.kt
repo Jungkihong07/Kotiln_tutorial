@@ -26,6 +26,8 @@ class MessageService(private val db: JdbcTemplate) {
         return message.copy(id = id) // 생성한 id가 포함된 새 객체 반환
     }
 
+    /*db.query 메서드의 세번째 인수는 RowMapper 인스턴스로, 람다로 구현되어 있음. 또한 두 번째 매개변수는 가변 변수로 선언됨.
+    * */
     fun findMessageById(id: String): Message? = db.query("select * from messages where id = ?", id) { response, _ ->
         Message(response.getString("id"), response.getString("text"))
     }.singleOrNull()
