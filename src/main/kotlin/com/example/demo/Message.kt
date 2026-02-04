@@ -1,5 +1,8 @@
 package com.example.demo
 
+import org.springframework.data.annotation.Id
+import org.springframework.data.relational.core.mapping.Table
+
 /*Data Classes
 * 데이터 클래스의 주요 목적은 데이터를 저장하는 것
 * 이러한 클래스는 `data` 키워드로 표시되며, 일부 표준 기능과 유틸리티 함수는
@@ -11,4 +14,6 @@ package com.example.demo
 *
 * String?을 함으로써 ?은 nullable 을 허용해줌.
 * */
-data class Message(val id: String?, val text: String)
+
+@Table("MESSAGES")
+data class Message( val text: String, @Id val id: String? = null )
