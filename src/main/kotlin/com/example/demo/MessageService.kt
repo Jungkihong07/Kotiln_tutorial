@@ -1,8 +1,11 @@
 package com.example.demo
 
 import org.springframework.jdbc.core.JdbcTemplate
+/* 밑에 query 라이브러리를 입력해야 오류가 나지 않음. 그냥 db.query를 할 경우 list 값을 가져오므로 단일로 가져와야 하나, 다음 라이브러리를 활용하면 단일로 간주하여 구현 가능.*/
+import org.springframework.jdbc.core.query
 import org.springframework.stereotype.Service
 import java.util.UUID
+
 
 @Service
 class MessageService(private val db: JdbcTemplate) {
@@ -22,5 +25,9 @@ class MessageService(private val db: JdbcTemplate) {
         )
         return message.copy(id = id) // 생성한 id가 포함된 새 객체 반환
     }
+
+    fun findMessageById(id: String): Message? = db.query("select * from messages where id = ?", id) { response, _ ->
+        Message(response.getString("id"), response.getString("text"))
+    }.singleOrNull()
 
 }
