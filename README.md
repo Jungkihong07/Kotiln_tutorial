@@ -49,7 +49,10 @@ GET http://localhost:8080/list_message
 
 ## 핵심 학습 내용
 
-- **Data Class**: `data class Message(val text: String, @Id val id: String? = null)`
-- **CrudRepository**: Spring Data JDBC의 CRUD 추상화
-- **ResponseEntity**: HTTP 응답 커스터마이징
-- **Nullable 처리**: `?.let { } ?:` 패턴으로 null 안전 처리
+| 주제 | 핵심 요약 | 문서 |
+|------|----------|------|
+| **Data Class** | `equals`, `hashCode`, `toString`, `copy` 등을 컴파일러가 자동 생성. 한 줄로 DTO 완성 | [docs/data_class.md](docs/data_class.md) |
+| **CrudRepository save()** | id가 null이면 INSERT, 있으면 UPDATE. 불변성 유지를 위해 `val id: String? = null`로 선언 | [docs/crud_repository_save.md](docs/crud_repository_save.md) |
+| **ResponseEntity** | HTTP 상태 코드(200, 201, 404)와 헤더를 세밀하게 제어. Kotlin의 `?.let { } ?:` 패턴으로 null 안전 응답 처리 | [docs/response_entity.md](docs/response_entity.md) |
+| **Trailing Lambda & SAM** | 마지막 파라미터가 함수 타입이면 괄호 밖으로 람다를 빼낼 수 있음. SAM 인터페이스는 람다로 자동 변환 | [docs/trailing-lambda-sam.md](docs/trailing-lambda-sam.md) |
+| **vararg** | `vararg` 키워드로 가변 인자 함수 정의. 배열을 넘길 때는 스프레드 연산자(`*`) 사용 | [docs/vararg.md](docs/vararg.md) |
