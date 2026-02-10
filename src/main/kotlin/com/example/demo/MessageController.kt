@@ -1,19 +1,15 @@
 package com.example.demo
 
 import org.springframework.http.ResponseEntity
-import org.springframework.web.bind.annotation.GetMapping
-import org.springframework.web.bind.annotation.PathVariable
-import org.springframework.web.bind.annotation.PostMapping
-import org.springframework.web.bind.annotation.RequestBody
-import org.springframework.web.bind.annotation.RequestMapping
-import org.springframework.web.bind.annotation.RequestParam
-import org.springframework.web.bind.annotation.RestController
+import org.springframework.web.bind.annotation.*
+import org.slf4j.LoggerFactory
 import java.net.URI
 
 @RestController
 @RequestMapping("/")
 class MessageController(private val service: MessageService) {
 
+    private val log = LoggerFactory.getLogger(javaClass)
 
     /* 입력값의 타입을 따로 선언하지 않아도, name을 통해서 직접적으로 타입 추론을 하여 타입을 결정함.*/
     @GetMapping("name")
@@ -32,7 +28,12 @@ class MessageController(private val service: MessageService) {
     )
 
     @GetMapping("list_message")
-    suspend fun listMessages() = ResponseEntity.ok(service.findMessages())
+    suspend fun listMessages(): ResponseEntity<List<Message>> {
+
+        log.info("[스레드 확인] thread = ${Thread.currentThread().name}")
+
+        return ResponseEntity.ok(service.findMessages())
+    }
 
     @GetMapping("/{id}")
     suspend fun getMessage(@PathVariable id: String): ResponseEntity<Message> =
