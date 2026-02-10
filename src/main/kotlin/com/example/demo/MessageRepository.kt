@@ -1,5 +1,5 @@
 package com.example.demo
 
-import org.springframework.data.repository.CrudRepository
+import org.springframework.data.repository.kotlin.CoroutineCrudRepository
 
-interface MessageRepository : CrudRepository<Message, String>
+interface MessageRepository : CoroutineCrudRepository<Message, String>
