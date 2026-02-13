@@ -9,7 +9,7 @@ public class JavaDataClassTest {
 
     @Test
     @DisplayName("Java에서 data class 활용")
-    public void Test1(){
+    public void test1() {
         // given
         Product product = new Product(1L, "키보드", 50000);
 

@@ -8,7 +8,7 @@ class DataClassTest {
 
     @Test
     @DisplayName("kotlin에서 data class 활용")
-    fun test1(){
+    fun test1() {
         // given
         val product = Product(1L, "키보드", 50000)
 
