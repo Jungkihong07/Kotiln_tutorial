@@ -2,10 +2,9 @@ package com.example.demo.interpo
 
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.DisplayName
-import org.junit.jupiter.api.assertThrows
-import kotlin.test.Test
+import org.junit.jupiter.api.Test
 
-class valMutabilitiyTest {
+class ValMutabilityTest {
     @Test
     @DisplayName("val이라 선언된 객체여도 내부 객체가 var 이라면 변경 가능")
     fun test1() {
